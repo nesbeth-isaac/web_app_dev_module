@@ -4,13 +4,27 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
+/**
+ * Class that migrates the Users table.
+ */
 return new class extends Migration
 {
     /**
      * Run the migrations.
      */
     public function up(): void
-    {
+    {   
+        /**
+         * Generates a table with:
+         * 1. Unique, incrementing ID 
+         * 2. Name as a string
+         * 3. Email which is unique 
+         * 4. Timestamp confirming when the email was last verified
+         * 5. Password as a string. 
+         * 6. Token
+         * 7. Username 
+         * 8. Foreign key link to the System Roles Table
+         */
         Schema::create('users', function (Blueprint $table) {
             $table->id();
             $table->string('name');
@@ -21,6 +35,8 @@ return new class extends Migration
             $table->timestamps();
             $table -> string('username'); 
             $table -> foreignId('system_role_id')
+                   -> references('id')
+                   -> on('system_roles')
                    -> constrained()
                    -> onDelete('cascade')
                    -> onUpdate('cascade'); 

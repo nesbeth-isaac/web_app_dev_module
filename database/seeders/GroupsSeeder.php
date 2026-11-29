@@ -7,14 +7,18 @@ use Illuminate\Database\Seeder;
 
 use App\Models\Group;
 
+/**
+ * Class that seeds the Groups table. 
+ */
 
 class GroupsSeeder extends Seeder
 {
     /**
-     * Run the database seeds.
+     * Run the Groups Table seeds.
      */
     public function run(): void
-    {
+    {   
+        # Generates two manual, deterministic groups. 
         $group1 = new Group(); 
         $group1 -> group_name="Lego"; 
 
@@ -25,6 +29,7 @@ class GroupsSeeder extends Seeder
 
         $group2 -> save(); 
 
+        # Generates 10 random groups using the Groups Factory.
         Group::factory()->count(10)->create(); 
 
     }

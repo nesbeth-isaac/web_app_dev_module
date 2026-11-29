@@ -9,6 +9,9 @@ use Illuminate\Support\Str;
 
 /**
  * @extends Factory<User>
+ * 
+ * This factory handles the generation of fake user data to support system testing activities. 
+
  */
 class UserFactory extends Factory
 {
@@ -24,6 +27,7 @@ class UserFactory extends Factory
      */
     public function definition(): array
     {
+        # Returns fake data for all attributes
         return [
             'name' => fake()->name(),
             'email' => fake()->unique()->safeEmail(),

@@ -7,13 +7,18 @@ use Illuminate\Database\Seeder;
 
 use App\Models\SystemRole;
 
+/**
+ * Class responsible for seeding the System Roles table. 
+ */
 class SystemRolesSeeder extends Seeder
 {
     /**
      * Run the database seeds.
      */
     public function run(): void
-    {
+    {   
+
+        # Generates three static system roles. 
         $role1 = new SystemRole(); 
         $role1 -> access_level="standard_user"; 
 

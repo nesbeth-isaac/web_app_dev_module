@@ -9,6 +9,9 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
  * @extends Factory<Post>
+ * 
+ * This factory handles the generation of fake post data to support system testing activities. 
+
  */
 class PostFactory extends Factory
 {
@@ -20,15 +23,18 @@ class PostFactory extends Factory
     public function definition(): array
     {
 
-        $groupUser = GroupUser::where('group_access_level_id', '2')
+        # Selects users in groups where they are a 'publisher' (ID LEVEL 1)
+        $groupUser = GroupUser::where('group_access_level_id', '1')
         -> inRandomOrder()
         -> first(); 
 
+        # Returns user_id, group_id from the selected users and generates a fake sentence as the post. 
         return [
             
             'user_id' =>$groupUser-> user_id, 
             'group_id' => $groupUser -> group_id, 
-            'content' => fake() -> sentence($nbWords = 6, $variableNbWords = true),
+            'content' => fake() -> sentence($nbWords = 100, $variableNbWords = true),
+            'title' => fake() -> sentence($nbWords = 6, $variableNbWords = true)
         ];
     }
 }

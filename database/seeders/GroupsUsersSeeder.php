@@ -1,5 +1,5 @@
 <?php
-
+# NOT NEEDED
 namespace Database\Seeders;
 
 
@@ -10,9 +10,6 @@ use App\Models\GroupUser;
 use App\Models\Group;
 use App\Models\User;
 
-
-
-
 class GroupsUsersSeeder extends Seeder
 {
     /**
@@ -20,13 +17,6 @@ class GroupsUsersSeeder extends Seeder
      */
     public function run(): void
     {
-        $users = User::count();
-
-        $groups = Group::count(); 
-
-        $all_groups = Group::all();
-
-        $all_users = Users:all(); 
 
     }
 }
