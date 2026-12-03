@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 use App\Models\Group; 
+use App\Models\User; 
+
 
 use Illuminate\Http\Request;
 
@@ -35,10 +37,8 @@ class GroupController extends Controller
         $request->user()->groups()->create($validated, [
             'group_access_level_id' => 1]);
 
-        return redirect('/')->with('success', 'Group created!');
+        return redirect('/groups')->with('success', 'Group created!');
         
-
-
     }
 
     /**
@@ -81,6 +81,14 @@ class GroupController extends Controller
         auth()->id() => ['group_access_level_id' => 2]
     ]);
 
-    return redirect('/');
+            return redirect()->route('groups.show', ['id' => $id]);
+
 }
+
+    public function remove_user(Group $id, User $uId){
+
+        $id->users()->detach($uId);
+
+        return redirect()->route('groups.show', ['id' => $id]);
+    }
 }

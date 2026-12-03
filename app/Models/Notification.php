@@ -26,6 +26,8 @@ class Notification extends Model
 {
     use HasFactory; 
 
+    protected $fillable = ['received', 'like_or_comments_id', 'like_or_comments_type'];
+
     /**
      * Method that gets a like or comment data associated with a notification. 
      * 

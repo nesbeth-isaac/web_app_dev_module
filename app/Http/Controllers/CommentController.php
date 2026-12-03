@@ -56,7 +56,11 @@ class CommentController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $comment = Comment::findOrFail($id);         
+
+        $post = $comment->post;
+
+        return view('comments.edit', ['comment' => $comment, 'post' => $post]);
     }
 
     /**
@@ -64,7 +68,20 @@ class CommentController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+       $comment = Comment::findOrFail($id); 
+
+        $validatedData = $request->validate([
+        'content' => 'required|max:50'
+        ]);
+
+    $comment -> user_id = auth() -> id(); 
+    $comment -> post_id = $comment -> post -> id;
+    $comment->content = $validatedData['content'];
+    
+
+    $comment->save();
+
+    return redirect()->route('posts.show', ['id' => $comment->post->id]); 
     }
 
     /**

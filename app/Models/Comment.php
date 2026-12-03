@@ -29,6 +29,12 @@ class Comment extends Model
      * 
      * @return Illuminate\Database\Eloquent\Relations\BelongsTo;
      */
+
+    protected $fillable = [
+        'user_id',
+        'post_id',
+        'content',
+    ];
     public function post(): BelongsTo
     {
         return $this->belongsTo(Post::class); 

@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+
+
 @section('header', 'Post Title: ' . $post->title)@section('backurl', route('posts.index'))
 
 @section('content')
@@ -20,9 +22,10 @@
     <button class = "btn btn-danger px-6 py-3 mb-4" type = "submit">Delete</button>
     </form>
 
+    <div class = "pl-3">
     <a class = "btn btn-dark px-6 py-3 mb-4" href="{{route('posts.edit', ['id' => $post -> id])}}">Edit Post</a>
-
-    
+</div>
+ 
 </div>
 @endif
 
@@ -32,49 +35,18 @@
 <p class = "text-l">Date: {{$post->created_at}}</p>
 <p class = "text-1">Last Updated: {{$post -> updated_at}}</p>
 
-<p>Total number of likes: {{$likes -> count()}} </p>
 
 
-@auth
-@if ($likes->contains('user_id', auth()->id()))
-<p> You've already liked this post! </p>
 
-@else
-<form method="POST" action="{{ route('likes.store') }}">
-    <input type = "hidden" name = "post_id" value = "{{$post -> id}}"> 
-
-    <input type = "submit" value = "Like">
-</form>
-
-@endif
-@endauth
+<livewire:like :post="$post" />
 
 
 <p>{{$post->content}}</p>
 
-<h1> Post a Comment </p>
-
-<form method="POST" action="{{ route('comments.store') }}">
-    @csrf
-
-    <p>Comment <input type="text" name = "comment"></p>
-        <input type = "hidden" name = "post_id" value = "{{$post -> id}}"> 
-            <input type = "hidden" name = "user_id" value = "{{auth() -> id()}}"> 
-
-
-
-     <input type = "submit">
-</form> 
-        
-
-<h1>Comments</p>
-
-
-@foreach ($comments as $comment)
-
-<p>{{$comment -> content}} {{$comment -> user -> name}} </p>
-
-@endforeach
+<section>
+        <h2>Comments</h2>
+        <livewire:comments :post="$post" :comments="$comments" />    
+</section>
 
 
 

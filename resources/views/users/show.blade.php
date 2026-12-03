@@ -2,6 +2,10 @@
 
 @section('header', 'User: ' . $users->name)@section('backurl', route('users.index'))
 @section('content')
+
+@if($users?->bio?->bio)
+    <h1>Bio: {{ $users->bio->bio }}</h1>
+@endif
 <h1 class = "text-xl underline">Groups</h1>
 @foreach ($users->groups as $group)
 

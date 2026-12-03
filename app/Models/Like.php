@@ -30,6 +30,11 @@ class Like extends Model
 {
     use HasFactory; 
 
+    protected $fillable = [
+        'user_id',
+        'post_id',
+    ];
+
     /**
      * Gets the post associated with a like. 
      * 
