@@ -2,7 +2,7 @@
 
 @section('content')
 
-<form method="POST" action="{{ route('posts.store') }}">
+<form method="POST" action="{{ route('posts.store') }}" enctype="multipart/form-data">
     @csrf
 
     <p>Post Title: <input type="text" name = "title"></p>
@@ -17,6 +17,11 @@
 </option>
 @endforeach
 </select>
+
+    <div>
+        <label for="image">Post Image</label>
+        <input type="file" name="image" id="image" accept="image/*">
+    </div>
 
 
     <input type = "submit" value = "Submit">

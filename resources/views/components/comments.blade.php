@@ -55,18 +55,18 @@ new class extends Component
 <div>
     {{-- Let all your things have their places; let each part of your business have its time. - Benjamin Franklin --}}
 
-    <h1> Post a Comment </h1>
+    <h1 class = "pb-3" > Post a Comment </h1>
 
     <form wire:submit="addComment">
         @csrf
 
 
         <div>
-                <label for="content">Post a Comment</label>
-                <textarea 
+                <label for="content"></label>
+                <textarea class = "p-3 border rounded bg-gray-50"
                     id="content" 
                     wire:model="content" 
-                    rows="3" 
+                    cols="50" 
                     placeholder="Write your comment..."
                 ></textarea>
                 
@@ -75,9 +75,8 @@ new class extends Component
                 @enderror
             </div>
 
-            <button type="submit" wire:loading.attr="disabled">
-                <span wire:loading.remove wire:target="addComment">Post Comment</span>
-                <span wire:loading wire:target="addComment">Posting...</span>
+            <button type="submit">Post
+                
             </button>
 </form> 
 

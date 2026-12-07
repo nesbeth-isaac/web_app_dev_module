@@ -21,7 +21,7 @@
 
             @isset($header)
                 <header class="bg-white shadow">
-                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+                    <div class="text-2xl font-bold my-4">
                         {{ $header }}
                     </div>
                 </header>
@@ -31,8 +31,8 @@
 
             <!-- Page Content -->
             <main class = "max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8" >
-                <div class = "flex">
-                <a href='{{url()->previous()}}' class="btn btn-primary px-6 py-3 mb-4">
+                <div class = "flex items-center gap-4 mb-4">
+                <a href='{{url()->previous()}}' class="inline-block bg-blue-500 text-white px-4 py-4 rounded">
     Go Back
 </a>
 @yield('next_to_button')
@@ -50,6 +50,8 @@
         </ul>
     </div>
 @endif
+<h1><livewire:notification-output/></h1>
+
                 @yield('content')
             </main>
         </div>

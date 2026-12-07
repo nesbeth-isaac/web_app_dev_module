@@ -36,6 +36,8 @@ return new class extends Migration
             
             $table -> text('content'); 
             $table -> string('title'); 
+
+            $table->string('image')->nullable();
         });
     
     }

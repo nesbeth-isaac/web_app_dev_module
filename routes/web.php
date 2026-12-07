@@ -7,7 +7,7 @@ use App\Http\Controllers\GroupController;
 use App\Http\Controllers\CommentController;
 
 use App\Http\Controllers\LikeController;
-
+use App\Weather;
 
 
 
@@ -80,7 +80,11 @@ Route::get('/posts', [PostController::class, 'index'])
 ->middleware('auth')
     ->name('posts.index');
 
+app()->singleton('App\Weather', function ($app) { return new Weather(config('services.openweather.key')); });
 
+Route::get('/weather', [PostController::class, 'weather'])
+->middleware('auth')
+    ->name('posts.weather');
 
 
 

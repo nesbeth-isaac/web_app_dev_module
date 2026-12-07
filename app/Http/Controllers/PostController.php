@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 use App\Models\Post; 
 use App\Models\Group; 
-
+use App\Weather;
 
 use Illuminate\Http\Request;
 
@@ -47,6 +47,7 @@ class PostController extends Controller
         'title' => 'required|max:50', 
         'content' => 'required|max: 1000', 
         'group_id' => 'required|numeric', 
+        'image' => 'nullable|image|max:2048', 
         Rule::in(auth()->user()->groups()->pluck('groups.id'))
         ]);
 
@@ -56,6 +57,10 @@ class PostController extends Controller
     $p->title = $validatedData['title'];
     $p->content = $validatedData['content'];
     $p->group_id = $validatedData['group_id'];
+
+    if ($request->hasFile('image')) {
+        $p -> image = $request->file('image')->store('image_posts', 'public');
+    }
 
     $p->save();
 
@@ -126,5 +131,12 @@ class PostController extends Controller
         $post -> delete(); 
 
         return redirect() -> route('posts.index');
+    }
+
+    public function weather(Weather $foo) {
+        $data = $foo->getCurrentWeather();
+
+        dd($data);
+
     }
 }

@@ -29,7 +29,7 @@
 </div>
 @endif
 
-
+<div class="border-3 border-gray-300 p-2">
 <a class = "text-xl underline mb-3" href="{{ route('users.show', ['id' => $post->user_id]) }}">By {{$post -> user -> name}}</a>
 
 <p class = "text-l">Date: {{$post->created_at}}</p>
@@ -40,15 +40,24 @@
 
 <livewire:like :post="$post" />
 
+<div class = "pb-3"></div>
 
-<p>{{$post->content}}</p>
+@if ($post->image)
 
+    <img class="max-w-md max-h-80" src="{{ Storage::url($post->image) }}" alt="{{ $post->title }}">
+@endif
+
+<div class = "pt-3 pb-3">
+<p>
+    {{ $post->content }}
+</p>
+</div>
 <section>
-        <h2>Comments</h2>
+        <h2 class="text-2xl font-bold my-4">Comments</h2>
         <livewire:comments :post="$post" :comments="$comments" />    
 </section>
 
 
-
+</div>
 
 @endsection

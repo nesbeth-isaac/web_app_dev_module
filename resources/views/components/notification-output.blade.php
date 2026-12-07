@@ -16,6 +16,18 @@ new class extends Component
         Notification::where('id', $id)->update(['received' => 1]);
     }
 
+
+    /** 
+     * NOTE TO SELF 
+     * 
+     * Computed - tells Livewire to cache the result. 
+     * 
+     * Query checks notification table and checks whether there is a like/ comment associatd to the table id. 
+     * 
+     * Checks each post associated with each like/ comment and compares the author of the post agsnt the authenticated
+     * user. 
+     * 
+     */
     #[Computed]
     public function notifications()
     {
@@ -36,12 +48,11 @@ new class extends Component
 ?>
 
 <div wire:poll>
-    <h1>Notifications</h1>
-    <ul>
-        @forelse($this->notifications as $notification)
-            @if($notification->received == 0)
-                <li>
-                    {{ $notification -> like_or_comments->user->name }}
+    @forelse($this->notifications as $notification)
+        @if($notification->received == 0)
+            <div class="bg-gray-100 border bg-emerald-300 text-slate-800 font-bold rounded-lg p-3 mb-2 rounded-lg mb-2">
+                <div class="flex items-center gap-2">
+                    <span>{{ $notification->like_or_comments->user->name }}</span>
 
                     @if ($notification->like_or_comments_type === 'App\Models\Like')
                         <p>Liked Your Post</p>
@@ -52,13 +63,9 @@ new class extends Component
                     @if(!$notification->received)
                         <button wire:click="markReceived({{ $notification->id }})">Read</button>
                     @endif
-                </li>
-
-            @else
-            @endif
-
-            
-        @empty
-        @endforelse
-    </ul>
+                </div>
+            </div>
+        @endif
+    @empty
+    @endforelse
 </div>
